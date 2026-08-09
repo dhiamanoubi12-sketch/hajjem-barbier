@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hajjem — Barbier à Tunis · Réservation en ligne</title>
+<meta name="description" content="Réserve ton créneau chez le barbier en 30 secondes. Choisis ton barbier, ta coupe et ton heure à Tunis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Limelight&family=Outfit:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#151B23;
+  --ink-2:#1D2632;
+  --ink-3:#25303E;
+  --paper:#F1E9D6;
+  --paper-2:#E7DDC6;
+  --brass:#C9A227;
+  --brass-l:#E3C14F;
+  --sienna:#B04A35;
+  --green:#3E5A4B;
+  --line:rgba(21,27,35,.16);
+  --line-l:rgba(241,233,214,.14);
+  --shadow:0 20px 60px rgba(10,13,18,.35);
+  --radius:14px;
+  --font-d:"Limelight",serif;
+  --font-b:"Outfit",sans-serif;
+  --font-m:"Space Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-b);
+  background:var(--ink);
+  color:var(--paper);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.wrap{width:min(1120px,92%);margin-inline:auto}
+
+/* ---------- Header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(10px);
+  background:rgba(21,27,35,.82);
+  border-bottom:1px solid var(--line-l);
+}
+.site-header .wrap{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding-block:14px;
+}
+.brand{
+  font-family:var(--font-d);
+  font-size:1.35rem;letter-spacing:.06em;
+  color:var(--brass-l);
+  line-height:1;
+}
+.brand em{font-style:normal;color:var(--paper)}
+.nav{display:flex;gap:22px;font-size:.95rem;font-weight:500}
+.nav a{color:rgba(241,233,214,.78);transition:color .15s}
+.nav a:hover{color:var(--brass-l)}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-weight:600;font-size:1rem;line-height:1;
+  padding:14px 22px;border-radius:999px;border:1px solid transparent;
+  transition:transform .12s,background .15s,color .15s,border-color .15s;
+}
+.btn:active{transform:translateY(1px)}
+.btn--solid{background:var(--brass);color:var(--ink)}
+.btn--solid:hover{background:var(--brass-l)}
+.btn--ghost{border-color:var(--line-l);color:var(--paper)}
+.btn--ghost:hover{border-color:var(--brass-l);color:var(--brass-l)}
+.btn--sm{padding:10px 16px;font-size:.9rem}
+.btn--block{width:100%}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,.pick button:focus-visible,.slots button:focus-visible,
+a:focus-visible,input:focus-visible,textarea:focus-visible{
+  outline:2px solid var(--brass-l);outline-offset:3px;
+}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;padding:72px 0 88px}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(900px 420px at 85% -10%,rgba(201,162,39,.14),transparent 60%),
+    radial-gradient(600px 380px at -10% 110%,rgba(176,74,53,.16),transparent 60%);
+}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--font-m);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--brass-l);
+}
+.eyebrow::before{content:"";width:34px;height:2px;background:var(--sienna)}
+.hero h1{
+  font-family:var(--font-d);
+  font-weight:400;
+  font-size:clamp(3rem,7vw,5.1rem);
+  line-height:.98;letter-spacing:.01em;
+  margin:22px 0 18px;
+}
+.hero h1 .gold{color:var(--brass-l)}
+.hero__sub{font-size:1.13rem;color:rgba(241,233,214,.82);max-width:46ch}
+.hero__cta{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.hero__tick{
+  margin-top:34px;display:inline-flex;gap:10px;align-items:center;
+  font-family:var(--font-m);font-size:.8rem;color:rgba(241,233,214,.6);
+}
+.hero__tick::before{content:"—";color:var(--brass)}
+
+/* ---------- Checkerboard signature ---------- */
+.checker{
+  height:22px;width:100%;
+  background:repeating-conic-gradient(var(--sienna) 0% 25%,var(--ink) 0% 50%);
+  background-size:44px 44px;
+  opacity:.92;
+}
+
+/* ---------- Sections ---------- */
+.section{padding:76px 0}
+.section--paper{background:var(--paper);color:var(--ink);border-radius:0}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;margin-bottom:40px}
+.sec-head h2{
+  font-family:var(--font-d);font-weight:400;
+  font-size:clamp(2rem,4vw,2.9rem);line-height:1;letter-spacing:.01em;
+}
+.section--paper .sec-head h2{color:var(--ink)}
+.section--paper .eyebrow{color:var(--sienna)}
+.section--paper .eyebrow::before{background:var(--brass)}
+
+/* ---------- Barbers ---------- */
+.barbers-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.barber{
+  background:var(--ink-2);border:1px solid var(--line-l);border-radius:var(--radius);
+  padding:26px;display:flex;flex-direction:column;gap:14px;
+  transition:transform .18s,border-color .18s;
+}
+.barber:hover{transform:translateY(-4px);border-color:var(--brass)}
+.barber__mono{
+  width:64px;height:64px;border-radius:50%;
+  display:grid;place-items:center;
+  font-family:var(--font-d);font-size:1.6rem;
+  color:var(--paper);background:var(--ink-3);
+  border:2px solid var(--brass);
+}
+.barber h3{font-size:1.18rem;font-weight:600}
+.barber__tag{font-family:var(--font-m);font-size:.78rem;letter-spacing:.06em;color:var(--brass-l)}
+.barber__note{font-size:.95rem;color:rgba(241,233,214,.72)}
+
+/* ---------- Services ---------- */
+.services-list{display:grid;gap:0;border:1px solid rgba(21,27,35,.18);border-radius:var(--radius);overflow:hidden}
+.service{
+  display:grid;grid-template-columns:1fr auto;gap:12px 24px;align-items:baseline;
+  padding:20px 26px;background:var(--paper);
+  border-bottom:1px solid rgba(21,27,35,.1);
+}
+.service:last-child{border-bottom:0}
+.service__head{display:flex;align-items:baseline;gap:16px}
+.service__head h3{font-size:1.08rem;font-weight:600;white-space:nowrap}
+.service__line{flex:1;height:1px;background:rgba(21,27,35,.18)}
+.service__dash{color:var(--sienna);font-family:var(--font-m);font-size:.78rem}
+.service__desc{grid-column:1 / -1;font-size:.95rem;color:rgba(21,27,35,.72);margin-top:-6px}
+.service__price{font-family:var(--font-m);font-weight:700;color:var(--sienna);white-space:nowrap}
+
+/* ---------- Rules ---------- */
+.rules-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.rule{
+  background:var(--ink-2);border:1px solid var(--line-l);border-radius:var(--radius);
+  padding:24px 26px;display:flex;gap:18px;align-items:flex-start;
+}
+.rule__n{
+  font-family:var(--font-d);font-size:1.5rem;color:var(--brass);
+  flex:0 0 auto;min-width:34px;line-height:1.1;
+}
+.rule h3{font-size:1.05rem;font-weight:600;margin-bottom:6px}
+.rule p{font-size:.93rem;color:rgba(241,233,214,.72)}
+
+/* ---------- My bookings ---------- */
+.mine-panel{max-width:640px}
+.mine-form{display:flex;gap:12px;flex-wrap:wrap}
+.mine-list{display:grid;gap:12px;margin-top:26px}
+.ticket{
+  display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+  background:var(--ink-2);border:1px solid var(--line-l);border-radius:12px;
+  padding:16px 20px;
+}
+.ticket__meta{font-family:var(--font-m);font-size:.9rem;display:grid;gap:2px}
+.ticket__meta b{color:var(--brass-l);font-weight:700}
+.ticket__who{font-size:.95rem;color:rgba(241,233,214,.8)}
+.ticket__actions{display:flex;gap:10px;align-items:center}
+.badge{
+  font-family:var(--font-m);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;
+  padding:5px 10px;border-radius:999px;border:1px solid var(--brass);color:var(--brass-l);
+}
+.badge--dead{border-color:var(--sienna);color:var(--sienna);opacity:.85}
+.empty{font-size:.95rem;color:rgba(241,233,214,.6);margin-top:26px}
+
+/* ---------- Booking card ---------- */
+.booking{
+  position:sticky;top:86px;
+  background:var(--paper);color:var(--ink);border-radius:18px;
+  padding:28px;box-shadow:var(--shadow);
+}
+.booking__title{font-family:var(--font-d);font-size:1.5rem;font-weight:400;margin-bottom:4px}
+.booking__hint{font-size:.92rem;color:rgba(21,27,35,.66);margin-bottom:20px}
+.steps{display:flex;gap:6px;margin-bottom:22px}
+.steps .st{flex:1;height:3px;border-radius:3px;background:rgba(21,27,35,.16);transition:background .25s}
+.steps .st.on{background:var(--brass)}
+.f-row{display:grid;gap:6px;margin-bottom:16px}
+.f-row label{font-size:.8rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:rgba(21,27,35,.62)}
+input[type=date],.f-row input,.f-row textarea{
+  font:inherit;width:100%;padding:12px 14px;border-radius:10px;
+  border:1px solid rgba(21,27,35,.28);background:#fff;color:var(--ink);
+}
+input[type=date]:focus,.f-row input:focus,.f-row textarea:focus{
+  outline:2px solid var(--brass);outline-offset:1px;border-color:transparent;
+}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pick button{
+  border:1px solid rgba(21,27,35,.24);background:#fff;border-radius:10px;
+  padding:12px 8px;font-weight:600;font-size:.9rem;color:var(--ink);
+  transition:border-color .15s,background .15s,transform .1s;
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+}
+.pick button small{font-weight:500;font-size:.72rem;color:rgba(21,27,35,.55)}
+.pick button:hover{border-color:var(--brass)}
+.pick button.sel{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.pick button.sel small{color:var(--brass-l)}
+.pick--list button{flex-direction:row;justify-content:space-between}
+.pick--list button b{color:var(--sienna);font-family:var(--font-m)}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.slots button{
+  font-family:var(--font-m);font-size:.86rem;padding:11px 4px;border-radius:9px;
+  border:1px solid rgba(21,27,35,.24);background:#fff;color:var(--ink);
+  transition:background .12s,color .12s,border-color .12s;
+}
+.slots button:hover{border-color:var(--brass)}
+.slots button.sel{background:var(--sienna);border-color:var(--sienna);color:var(--paper);font-weight:700}
+.slots button:disabled{background:rgba(21,27,35,.07);color:rgba(21,27,35,.32);border-color:transparent;cursor:not-allowed;text-decoration:line-through}
+.summary{margin-top:6px;border-top:1px dashed rgba(21,27,35,.25);padding-top:16px;display:grid;gap:8px}
+.summary .row{display:flex;justify-content:space-between;gap:10px;font-size:.95rem}
+.summary .row span{color:rgba(21,27,35,.66)}
+.summary .row b{font-weight:700}
+.summary .row b.mono{font-family:var(--font-m);font-weight:700}
+.warn{
+  display:none;gap:10px;align-items:flex-start;
+  background:#F7E3DC;border:1px solid var(--sienna);color:#7A2F21;
+  border-radius:10px;padding:12px 14px;font-size:.88rem;margin-bottom:16px;
+}
+.warn.show{display:flex}
+.booking .btn{margin-top:6px}
+
+/* ---------- Confirmation ticket ---------- */
+.okview{text-align:center;padding:10px 4px}
+.okview .seal{
+  width:74px;height:74px;margin:0 auto 18px;border-radius:50%;
+  border:2px solid var(--brass);color:var(--brass);font-family:var(--font-d);font-size:2.2rem;
+  display:grid;place-items:center;background:#fff;
+}
+.okview h3{font-family:var(--font-d);font-weight:400;font-size:1.6rem;margin-bottom:6px}
+.okview .oksub{font-size:.95rem;color:rgba(21,27,35,.68);margin-bottom:20px}
+.okticket{
+  background:var(--ink);color:var(--paper);border-radius:12px;padding:18px;
+  font-family:var(--font-m);font-size:.88rem;text-align:left;
+  display:grid;gap:7px;border:1px dashed rgba(201,162,39,.55);
+}
+.okticket b{color:var(--brass-l)}
+.okticket .sep{border-top:1px dashed rgba(241,233,214,.3);margin:4px 0}
+.okview .btn{margin-top:20px}
+
+/* ---------- Toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,140%);
+  background:var(--paper);color:var(--ink);font-weight:600;font-size:.95rem;
+  padding:14px 22px;border-radius:12px;box-shadow:var(--shadow);z-index:100;
+  transition:transform .3s cubic-bezier(.2,.8,.2,1);max-width:92%;
+  text-align:center;
+}
+.toast.show{transform:translate(-50%,0)}
+.toast.err{background:#F7E3DC;color:#7A2F21}
+
+/* ---------- Footer ---------- */
+footer{border-top:1px solid var(--line-l);padding:44px 0 56px}
+.foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-start}
+.foot .brand{font-size:1.6rem}
+.foot__col{font-size:.92rem;color:rgba(241,233,214,.7);display:grid;gap:6px}
+.foot__col b{color:var(--paper);font-weight:600}
+.foot__col a:hover{color:var(--brass-l)}
+
+/* ---------- Animations ---------- */
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.hero .eyebrow,.hero h1,.hero__sub,.hero__cta,.hero__tick{animation:rise .7s both}
+.hero h1{animation-delay:.08s}
+.hero__sub{animation-delay:.16s}
+.hero__cta{animation-delay:.24s}
+.hero__tick{animation-delay:.32s}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;scroll-behavior:auto}
+  .barber{transition:none}
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width:980px){
+  .hero .wrap{grid-template-columns:1fr;gap:40px}
+  .booking{position:static}
+  .nav{display:none}
+}
+@media (max-width:720px){
+  .barbers-grid{grid-template-columns:1fr}
+  .rules-grid{grid-template-columns:1fr}
+  .slots{grid-template-columns:repeat(3,1fr)}
+  .pick{grid-template-columns:1fr}
+  .hero{padding:48px 0 64px}
+  .section{padding:56px 0}
+  .service{grid-template-columns:1fr}
+  .service__head{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top">HAJJEM</a>
+    <nav class="nav">
+      <a href="#services">Services</a>
+      <a href="#barbers">Barbiers</a>
+      <a href="#rules">Règles</a>
+      <a href="#mine">Mes réservations</a>
+    </nav>
+    <a class="btn btn--solid btn--sm" href="#booking">Réserver</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Barbier traditionnel · Tunis</span>
+      <h1>Ta coupe.<br><span class="gold">Ton heure.</span></h1>
+      <p class="hero__sub">Réserve ton créneau en 30 secondes. Choisis ton barbier, ta coupe, ton heure — passe et c\u2019est parti.</p>
+      <div class="hero__cta">
+        <a class="btn btn--solid" href="#booking">Réserver un créneau</a>
+        <a class="btn btn--ghost" href="#barbers">Voir les barbiers</a>
+      </div>
+      <span class="hero__tick">Réservation gratuite · Annulable jusqu\u2019au créneau</span>
+    </div>
+
+    <aside class="booking" id="booking" aria-label="Réservation">
+      <h2 class="booking__title">Réservation</h2>
+      <p class="booking__hint" id="bk-hint">En 4 étapes, c\u2019est réglé.</p>
+      <div class="steps" id="bk-steps"><div class="st on"></div><div class="st"></div><div class="st"></div><div class="st"></div></div>
+
+      <div class="warn" id="bk-warn"></div>
+
+      <div id="bk-stage-1">
+        <div class="f-row">
+          <label for="f-date">Date</label>
+          <input type="date" id="f-date">
+        </div>
+        <div class="f-row">
+          <label>Barbier</label>
+          <div class="pick" id="f-barbers"></div>
+        </div>
+      </div>
+
+      <div id="bk-stage-2" hidden>
+        <div class="f-row">
+          <label>Service</label>
+          <div class="pick pick--list" id="f-services"></div>
+        </div>
+      </div>
+
+      <div id="bk-stage-3" hidden>
+        <div class="f-row">
+          <label>Horaire</label>
+          <div class="slots" id="f-slots"></div>
+        </div>
+      </div>
+
+      <div id="bk-stage-4" hidden>
+        <div class="f-row">
+          <label for="f-name">Nom</label>
+          <input type="text" id="f-name" placeholder="Ex : Youssef">
+        </div>
+        <div class="f-row">
+          <label for="f-phone">Numéro (8 chiffres)</label>
+          <input type="tel" id="f-phone" placeholder="Ex : 20 123 456">
+        </div>
+        <div class="f-row">
+          <label for="f-note">Condition / consultation (optionnel)</label>
+          <textarea id="f-note" rows="2" placeholder="Ex : rasage complet, peau sensible…"></textarea>
+        </div>
+        <div class="summary">
+          <div class="row"><span>Barbier</span><b id="s-barber"></b></div>
+          <div class="row"><span>Service</span><b id="s-service"></b></div>
+          <div class="row"><span>Horaire</span><b class="mono" id="s-time"></b></div>
+          <div class="row"><span>Nom</span><b id="s-name"></b></div>
+          <div class="row"><span>Téléphone</span><b class="mono" id="s-phone"></b></div>
+        </div>
+      </div>
+
+      <div id="bk-ok" hidden></div>
+
+      <button class="btn btn--solid btn--block" id="f-next">Continuer</button>
+      <button class="btn btn--ghost btn--block" id="f-back" hidden style="margin-top:10px">Retour</button>
+    </aside>
+  </div>
+</section>
+
+<div class="checker" aria-hidden="true"></div>
+
+<section class="section" id="barbers">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">L\u2019équipe</span>
+        <h2>Les barbiers</h2>
+      </div>
+    </div>
+    <div class="barbers-grid" id="barbers-grid"></div>
+  </div>
+</section>
+
+<section class="section section--paper" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">La carte</span>
+        <h2>Tarifs</h2>
+      </div>
+      <span style="font-family:var(--font-m);font-size:.82rem;color:rgba(21,27,35,.6)">Prix en dinars tunisiens</span>
+    </div>
+    <div class="services-list" id="services-list"></div>
+  </div>
+</section>
+
+<div class="checker" aria-hidden="true"></div>
+
+<section class="section" id="rules">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">La maison</span>
+        <h2>Règles du jeu</h2>
+      </div>
+    </div>
+    <div class="rules-grid">
+      <div class="rule"><span class="rule__n">1</span><div><h3>Annulation libre</h3><p>Tu peux annuler ta réservation depuis « Mes réservations ». Fais-le avant l\u2019heure, pas au dernier moment.</p></div></div>
+      <div class="rule"><span class="rule__n">2</span><div><h3>Plus de 5 annulations</h3><p>Dès la 6ᵉ annulation, la réservation est bloquée 30 minutes pour ce numéro.</p></div></div>
+      <div class="rule"><span class="rule__n">3</span><div><h3>Plus de 5 réservations</h3><p>Plus de 5 réservations actives en même temps ? Blocage de 30 minutes.</p></div></div>
+      <div class="rule"><span class="rule__n">4</span><div><h3>À l\u2019heure</h3><p>Ton créneau est le tien. En retard de plus de 15 minutes, il est libéré.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper" id="mine">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Tes rendez-vous</span>
+        <h2>Mes réservations</h2>
+      </div>
+    </div>
+    <div class="mine-panel">
+      <div class="mine-form">
+        <input type="tel" id="m-phone" placeholder="Ton numéro (8 chiffres)" style="flex:1;min-width:220px;padding:12px 14px;border-radius:10px;border:1px solid rgba(21,27,35,.28);font:inherit;background:#fff">
+        <button class="btn btn--solid btn--sm" id="m-go">Voir mes créneaux</button>
+      </div>
+      <div class="mine-list" id="m-list"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div class="foot__col">
+      <span class="brand">HAJJEM</span>
+      <span>Barbier traditionnel — Tunis</span>
+    </div>
+    <div class="foot__col">
+      <b>Horaires</b>
+      <span>Lun — Sam · 09:00 → 19:00</span>
+      <span>Dimanche · fermé</span>
+    </div>
+    <div class="foot__col">
+      <b>Contact</b>
+      <a href="tel:+21620123456">+216 20 123 456</a>
+      <span>Avenue Habib Bourguiba, Tunis</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var CONFIG = {
+  APP_URL: "REMPLACEZ_PAR_L_URL_DE_VOTRE_APPLICATION_APPS_SCRIPT",
+  BARBERS: [
+    { id: "anis",   name: "Anis Ben Salah",   tag: "Coupe classique",   note: "Le rasage au couteau, à l\u2019ancienne. Calme et précis.", mono: "A" },
+    { id: "mehdi",  name: "Mehdi Trabelsi",   tag: "Barbe & contours",  note: "Des contours nets et une barbe qui tient toute la semaine.", mono: "M" },
+    { id: "skander",name: "Skander Gharbi",   tag: "Coupes modernes",   note: "Fade, taper, dégradé : les coupes qui suivent ton style.", mono: "S" }
+  ],
+  SERVICES: [
+    { id: "coupe",   name: "Coupe classique",            price: "15 DT", dur: "30 min", desc: "Coupe aux ciseaux, lavage et coiffage." },
+    { id: "barbeb",  name: "Barbe & contours",           price: "10 DT", dur: "20 min", desc: "Taille, contours nets et serviette chaude." },
+    { id: "combo",   name: "Coupe + barbe",              price: "20 DT", dur: "45 min", desc: "Le duo complet. Toi, plus rien à faire." },
+    { id: "rasage",  name: "Rasage au couteau",          price: "12 DT", dur: "25 min", desc: "Rasage traditionnel à l\u2019ancienne, mousse et couteau." },
+    { id: "enfant",  name: "Coupe enfant",               price: "10 DT", dur: "20 min", desc: "Coupe adaptée aux moins de 12 ans." },
+    { id: "soin",    name: "Serviette chaude & soin",    price: "8 DT",  dur: "15 min", desc: "Serviette chaude, hydratation et finition." }
+  ],
+  SLOTS: ["09:00","09:30","10:00","10:30","11:00","11:30","12:00","12:30","13:00","13:30","14:00","14:30","15:00","15:30","16:00","16:30","17:00","17:30","18:00","18:30"],
+  DAYS: 7,
+  BAN_MAX: 5,
+  BAN_MINUTES: 30
+};
+
+var state = {
+  step: 1,
+  data: { rows: [] },
+  sel: { barber: null, date: null, service: null, time: null }
+};
+
+var $ = function (id) { return document.getElementById(id); };
+
+function api(action, payload) {
+  return fetch(CONFIG.APP_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
+    body: JSON.stringify(Object.assign({ action: action }, payload || {}))
+  }).then(function (r) { return r.json(); });
+}
+
+function toast(msg, err) {
+  var t = $("toast");
+  t.textContent = msg;
+  t.className = "toast show" + (err ? " err" : "");
+  clearTimeout(t._h);
+  t._h = setTimeout(function () { t.className = "toast"; }, 3600);
+}
+
+function fmtDate(d) {
+  var dd = String(d.getDate()).padStart(2, "0");
+  var mm = String(d.getMonth() + 1).padStart(2, "0");
+  return dd + "/" + mm + "/" + d.getFullYear();
+}
+function dateLabel(d) {
+  return d.toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short" });
+}
+function toIso(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+
+function isCancelled(c) { return c.indexOf("Annulé") === 0; }
+function countFor(phone) {
+  var cancels = 0, actives = 0;
+  state.data.rows.forEach(function (r) {
+    if (r.phone === phone) {
+      if (isCancelled(r.condition)) cancels++; else actives++;
+    }
+  });
+  return { cancels: cancels, actives: actives };
+}
+
+function renderSteps() {
+  var steps = $("bk-steps").children;
+  for (var i = 0; i < steps.length; i++) steps[i].className = "st" + (i < state.step ? " on" : "");
+}
+
+function goTo(n) {
+  state.step = n;
+  var i;
+  for (i = 1; i <= 4; i++) $("bk-stage-" + i).hidden = (i !== n);
+  $("bk-ok").hidden = true;
+  $("bk-warn").className = "warn";
+  $("f-back").hidden = (n === 1);
+  $("f-next").hidden = (n === 4);
+  $("f-next").textContent = n === 4 ? "Confirmer" : "Continuer";
+  renderSteps();
+  if (n === 1) $("bk-hint").textContent = "Choisis le jour et ton barbier.";
+  if (n === 2) $("bk-hint").textContent = "Qu\u2019est-ce qu\u2019on te fait ?";
+  if (n === 3) $("bk-hint").textContent = "Choisis ton créneau.";
+  if (n === 4) { $("bk-hint").textContent = "Dernière ligne droite."; refreshSummary(); checkWarn(); }
+}
+
+function refreshSummary() {
+  var s = state.sel;
+  var barber = byId(CONFIG.BARBERS, s.barber);
+  var svc = byId(CONFIG.SERVICES, s.service);
+  $("s-barber").textContent = barber ? barber.name : "—";
+  $("s-service").textContent = svc ? svc.name + " · " + svc.price : "—";
+  $("s-time").textContent = s.time ? s.dateLabel + " " + s.time : "—";
+  $("s-name").textContent = $("f-name").value.trim() || "—";
+  $("s-phone").textContent = $("f-phone").value.trim() || "—";
+}
+
+function checkWarn() {
+  var phone = normalize($("f-phone").value);
+  var w = $("bk-warn");
+  if (!phone) { w.className = "warn"; return; }
+  var c = countFor(phone);
+  var msgs = [];
+  if (c.cancels >= CONFIG.BAN_MAX) msgs.push("Tu as " + c.cancels + " annulation(s) — la réservation sera bloquée 30 min.");
+  if (c.actives >= CONFIG.BAN_MAX) msgs.push("Tu as " + c.actives + " réservation(s) active(s) — la réservation sera bloquée 30 min.");
+  if (msgs.length) { w.innerHTML = "<span>⚠</span><div>" + msgs.join("<br>") + "</div>"; w.className = "warn show"; }
+  else w.className = "warn";
+}
+
+function byId(arr, id) { for (var i = 0; i < arr.length; i++) if (arr[i].id === id) return arr[i]; return null; }
+function normalize(p) { return (p || "").replace(/\s+/g, ""); }
+
+/* ---- Renders ---- */
+function renderBarbers() {
+  $("barbers-grid").innerHTML = CONFIG.BARBERS.map(function (b) {
+    return '<article class="barber"><div class="barber__mono">' + b.mono + '</div><h3>' + b.name + '</h3><span class="barber__tag">' + b.tag + '</span><p class="barber__note">' + b.note + '</p></article>';
+  }).join("");
+}
+
+function renderServices() {
+  $("services-list").innerHTML = CONFIG.SERVICES.map(function (s) {
+    return '<div class="service"><div class="service__head"><h3>' + s.name + '</h3><span class="service__dash">' + s.dur + '</span><span class="service__line"></span></div><p class="service__desc">' + s.desc + '</p><span class="service__price">' + s.price + '</span></div>';
+  }).join("");
+}
+
+function renderBarberPicks() {
+  $("f-barbers").innerHTML = CONFIG.BARBERS.map(function (b) {
+    return '<button type="button" data-id="' + b.id + '">' + b.name + '<small>' + b.tag + '</small></button>';
+  }).join("");
+}
+
+function renderServicePicks() {
+  $("f-services").innerHTML = CONFIG.SERVICES.map(function (s) {
+    return '<button type="button" data-id="' + s.id + '">' + s.name + '<b>' + s.price + '</b></button>';
+  }).join("");
+}
+
+function renderDates() {
+  var input = $("f-date");
+  var now = new Date();
+  input.min = toIso(now);
+  var max = new Date(now.getTime() + (CONFIG.DAYS - 1) * 86400000);
+  input.max = toIso(max);
+  if (!state.sel.date) {
+    state.sel.date = new Date();
+    state.sel.dateLabel = dateLabel(state.sel.date);
+    input.value = toIso(state.sel.date);
+  }
+}
+
+function takenSlots() {
+  var s = state.sel;
+  var target = s.dateLabel + " " + s.time; /* ignore */
+  var dayStr = fmtDate(s.date);
+  var taken = {};
+  state.data.rows.forEach(function (r) {
+    if (r.barber === s.barber && r.time.indexOf(dayStr) === 0 && !isCancelled(r.condition)) {
+      taken[r.time.slice(11)] = true;
+    }
+  });
+  return taken;
+}
+
+function renderSlots() {
+  var taken = takenSlots();
+  $("f-slots").innerHTML = CONFIG.SLOTS.map(function (t) {
+    var dis = taken[t] ? " disabled" : "";
+    var sel = state.sel.time === t ? " sel" : "";
+    return '<button type="button" data-t="' + t + '"' + dis + sel + '>' + t + '</button>';
+  }).join("");
+}
+
+function renderMine(list) {
+  var box = $("m-list");
+  if (!list.length) { box.innerHTML = '<p class="empty">Aucune réservation pour ce numéro. Réserve ton créneau pour commencer.</p>'; return; }
+  box.innerHTML = list.map(function (r) {
+    var past = isCancelled(r.condition);
+    var btn = past ? '<span class="badge badge--dead">Annulé</span>' : '<span class="badge">À venir</span>';
+    return '<div class="ticket"><div class="ticket__meta"><b>' + r.time + '</b><span>' + r.service + ' · ' + r.barber + '</span></div><div class="ticket__actions"><span class="ticket__who">' + r.name + '</span>' + btn + (past ? "" : '<button class="btn btn--ghost btn--sm" data-row="' + r.row + '">Annuler</button>') + '</div></div>';
+  }).join("");
+}
+
+/* ---- Booking flow ---- */
+function canContinue() {
+  var s = state.sel;
+  if (state.step === 1) {
+    if (!s.date) { toast("Choisis une date.", true); return false; }
+    if (!s.barber) { toast("Choisis un barbier.", true); return false; }
+  }
+  if (state.step === 2 && !s.service) { toast("Choisis un service.", true); return false; }
+  if (state.step === 3 && !s.time) { toast("Choisis un créneau.", true); return false; }
+  if (state.step === 4) {
+    if (!$("f-name").value.trim()) { toast("Indique ton nom.", true); return false; }
+    if (!/^[0-9]{8,10}$/.test(normalize($("f-phone").value))) { toast("Numéro invalide — 8 chiffres.", true); return false; }
+  }
+  return true;
+}
+
+function confirmBooking() {
+  var btn = $("f-next");
+  btn.disabled = true;
+  var s = state.sel;
+  api("book", {
+    barber: s.barber,
+    time: fmtDate(s.date) + " " + s.time,
+    service: byId(CONFIG.SERVICES, s.service).name,
+    name: $("f-name").value.trim(),
+    phone: normalize($("f-phone").value),
+    condition: $("f-note").value.trim()
+  }).then(function (res) {
+    btn.disabled = false;
+    if (!res.ok) {
+      toast(res.message || "Erreur inconnue.", true);
+      if (res.code === "banned") { $("bk-warn").innerHTML = "<span>⚠</span><div>" + res.message + "</div>"; $("bk-warn").className = "warn show"; }
+      loadData();
+      return;
+    }
+    var svc = byId(CONFIG.SERVICES, s.service);
+    $("bk-ok").innerHTML = '<div class="okview"><div class="seal">OK</div><h3>Créneau confirmé</h3><p class="oksub">Tu recevras un rappel au téléphone. À tout à l\u2019heure.</p><div class="okticket"><span><b>Barbier</b> · ' + byId(CONFIG.BARBERS, s.barber).name + '</span><span><b>Service</b> · ' + svc.name + ' (' + svc.price + ')</span><span><b>Horaire</b> · ' + fmtDate(s.date) + ' ' + s.time + '</span><span><b>Nom</b> · ' + $("f-name").value.trim() + '</span><span><b>Tél</b> · ' + normalize($("f-phone").value) + '</span><div class="sep"></div><span>Réserve-le ou annule-le depuis « Mes réservations ».</span></div><button class="btn btn--solid" id="ok-reset">Nouvelle réservation</button></div>';
+    $("bk-ok").hidden = false;
+    $("f-next").hidden = true;
+    $("f-back").hidden = true;
+    toast("Réservation enregistrée !");
+    loadData();
+  }).catch(function () {
+    btn.disabled = false;
+    toast("Impossible de contacter le serveur. Vérifie que CONFIG.APP_URL est configuré.", true);
+  });
+}
+
+/* ---- Events ---- */
+function setup() {
+  var i;
+  $("f-barbers").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    state.sel.barber = b.dataset.id;
+    Array.prototype.forEach.call($("f-barbers").children, function (c) { c.classList.toggle("sel", c === b); });
+  });
+  $("f-services").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    state.sel.service = b.dataset.id;
+    Array.prototype.forEach.call($("f-services").children, function (c) { c.classList.toggle("sel", c === b); });
+  });
+  $("f-slots").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b || b.disabled) return;
+    state.sel.time = b.dataset.t;
+    Array.prototype.forEach.call($("f-slots").children, function (c) { c.classList.toggle("sel", c === b); });
+  });
+  $("f-date").addEventListener("change", function () {
+    var d = new Date(this.value + "T00:00:00");
+    if (isNaN(d)) return;
+    state.sel.date = d;
+    state.sel.dateLabel = dateLabel(d);
+    state.sel.time = null;
+    if (state.step === 1) { renderSlots(); loadData(); }
+  });
+  $("f-phone").addEventListener("input", checkWarn);
+
+  $("f-next").addEventListener("click", function () {
+    if (!canContinue()) return;
+    if (state.step === 3 && !state.data.rows.length) loadData().then(function () { goTo(4); });
+    else if (state.step === 4) confirmBooking();
+    else goTo(state.step + 1);
+  });
+  $("f-back").addEventListener("click", function () { if (state.step > 1) goTo(state.step - 1); });
+
+  $("bk-ok").addEventListener("click", function (e) {
+    if (e.target.id === "ok-reset") {
+      state.step = 1; state.sel = { barber: null, date: state.sel.date, service: null, time: null };
+      $("f-name").value = ""; $("f-phone").value = ""; $("f-note").value = "";
+      goTo(1);
+    }
+  });
+
+  $("m-go").addEventListener("click", myBookings);
+  $("m-phone").addEventListener("keydown", function (e) { if (e.key === "Enter") myBookings(); });
+  $("m-list").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-row]"); if (!b) return;
+    if (!confirm("Annuler cette réservation ?")) return;
+    api("cancel", { row: parseInt(b.dataset.row, 10), phone: normalize($("m-phone").value) }).then(function (res) {
+      if (res.warning) toast(res.warning, true);
+      else toast(res.message || "Réservation annulée.");
+      loadData().then(myBookings);
+    }).catch(function () { toast("Erreur réseau.", true); });
+  });
+
+  goTo(1);
+}
+
+function myBookings() {
+  var phone = normalize($("m-phone").value);
+  if (!/^[0-9]{8,10}$/.test(phone)) { toast("Entre un numéro valide (8 chiffres).", true); return; }
+  loadData().then(function () {
+    var list = state.data.rows.filter(function (r) { return r.phone === phone; })
+      .sort(function (a, b) { return a.time < b.time ? -1 : 1; });
+    renderMine(list);
+  });
+}
+
+function loadData() {
+  return api("getData").then(function (res) {
+    if (res && res.ok) state.data = res;
+    else state.data = { rows: [] };
+  }).catch(function () { state.data = { rows: [] }; });
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  renderBarbers();
+  renderServices();
+  renderBarberPicks();
+  renderServicePicks();
+  renderDates();
+  renderSlots();
+  setup();
+  loadData();
+});
+</script>
+</body>
+</html>
