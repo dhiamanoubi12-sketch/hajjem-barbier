@@ -501,7 +501,7 @@ footer{border-top:1px solid var(--line-l);padding:44px 0 56px}
 
 <script>
 var CONFIG = {
-  APP_URL: "REMPLACEZ_PAR_L_URL_DE_VOTRE_APPLICATION_APPS_SCRIPT",
+  APP_URL: "https://script.google.com/macros/s/AKfycbxaocXCCN0eCyqDOd6XbF_ExeMc1zmrW5Gb03Ldof2ptjnitXbk0EBTTMdi9K9YIZGwHQ/exec",
   BARBERS: [
     { id: "anis",   name: "Anis Ben Salah",   tag: "Coupe classique",   note: "Le rasage au couteau, à l\u2019ancienne. Calme et précis.", mono: "A" },
     { id: "mehdi",  name: "Mehdi Trabelsi",   tag: "Barbe & contours",  note: "Des contours nets et une barbe qui tient toute la semaine.", mono: "M" },
@@ -549,6 +549,15 @@ function fmtDate(d) {
   var dd = String(d.getDate()).padStart(2, "0");
   var mm = String(d.getMonth() + 1).padStart(2, "0");
   return dd + "/" + mm + "/" + d.getFullYear();
+}
+function normTime(t) {
+  t = String(t || "").replace(/^'/, "").trim();
+  if (/^\d{2}\/\d{2}\/\d{4}\s\d{2}:\d{2}/.test(t)) return t;
+  var d = new Date(t);
+  if (!isNaN(d.getTime())) {
+    return fmtDate(d) + " " + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+  }
+  return t;
 }
 function dateLabel(d) {
   return d.toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short" });
@@ -657,8 +666,9 @@ function takenSlots() {
   var dayStr = fmtDate(s.date);
   var taken = {};
   state.data.rows.forEach(function (r) {
-    if (r.barber === s.barber && r.time.indexOf(dayStr) === 0 && !isCancelled(r.condition)) {
-      taken[r.time.slice(11)] = true;
+    var nt = normTime(r.time);
+    if (r.barber === s.barber && nt.indexOf(dayStr) === 0 && !isCancelled(r.condition)) {
+      taken[nt.slice(11)] = true;
     }
   });
   return taken;
@@ -679,7 +689,7 @@ function renderMine(list) {
   box.innerHTML = list.map(function (r) {
     var past = isCancelled(r.condition);
     var btn = past ? '<span class="badge badge--dead">Annulé</span>' : '<span class="badge">À venir</span>';
-    return '<div class="ticket"><div class="ticket__meta"><b>' + r.time + '</b><span>' + r.service + ' · ' + r.barber + '</span></div><div class="ticket__actions"><span class="ticket__who">' + r.name + '</span>' + btn + (past ? "" : '<button class="btn btn--ghost btn--sm" data-row="' + r.row + '">Annuler</button>') + '</div></div>';
+    return '<div class="ticket"><div class="ticket__meta"><b>' + normTime(r.time) + '</b><span>' + r.service + ' · ' + r.barber + '</span></div><div class="ticket__actions"><span class="ticket__who">' + r.name + '</span>' + btn + (past ? "" : '<button class="btn btn--ghost btn--sm" data-row="' + r.row + '">Annuler</button>') + '</div></div>';
   }).join("");
 }
 

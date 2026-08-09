@@ -48,7 +48,7 @@ function rows_() {
     out.push({
       row: i + 1,
       barber: String(v[0] || '').trim(),
-      time: String(v[1] || '').trim(),
+      time: fmtTime_(v[1]),
       service: String(v[2] || '').trim(),
       name: String(v[3] || '').trim(),
       phone: String(v[4] || '').trim(),
@@ -154,7 +154,7 @@ function book(body) {
   }
 
   var condition = 'Confirmé' + (note ? ' — ' + note : '') + '@' + Date.now();
-  getSheet_().appendRow([barber, time, service, name, phone, condition]);
+  getSheet_().appendRow([barber, "'" + time, service, name, phone, condition]);
 
   return { ok: true, message: 'Réservation enregistrée !', condition: condition };
 }
@@ -192,4 +192,12 @@ function parseDateTime_(d, t) {
   var tp = t.split(':');
   var date = new Date(+dp[2], +dp[1] - 1, +dp[0], +tp[0], +tp[1]);
   return isNaN(date.getTime()) ? null : date;
+}
+
+function fmtTime_(v) {
+  if (v instanceof Date && !isNaN(v.getTime())) {
+    var p = function (n) { return String(n).padStart(2, '0'); };
+    return p(v.getDate()) + '/' + p(v.getMonth() + 1) + '/' + v.getFullYear() + ' ' + p(v.getHours()) + ':' + p(v.getMinutes());
+  }
+  return String(v || '').replace(/^'/, '').trim();
 }
